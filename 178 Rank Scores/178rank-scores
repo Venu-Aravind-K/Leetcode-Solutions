@@ -1,0 +1,12 @@
+import pandas as pd
+
+def order_scores(scores: pd.DataFrame) -> pd.DataFrame:
+    scores = scores.sort_values(by= 'score', ascending = False).reset_index(drop = True)
+    scores = scores.drop('id', axis = 1)
+    scores['rank'] = 1
+    for i in range(1, len(scores)):
+        if scores.loc[i, 'score'] == scores.loc[i-1, 'score']:
+            scores.loc[i, 'rank'] = scores.loc[i-1, 'rank']
+        else:
+            scores.loc[i, 'rank'] = scores.loc[i-1, 'rank'] + 1
+    return scores
