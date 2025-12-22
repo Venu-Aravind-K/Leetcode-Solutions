@@ -1,0 +1,10 @@
+import pandas as pd
+
+def department_highest_salary(employee: pd.DataFrame, department: pd.DataFrame) -> pd.DataFrame:
+    grp = employee.groupby('departmentId')['salary'].max()
+    top_earners = pd.merge(employee, grp, left_on=['departmentId', 'salary'], right_on=['departmentId', 'salary'])
+    result = pd.merge(top_earners, department, left_on=['departmentId'], right_on = ['id'])
+    result = result[['name_y', 'name_x', 'salary']]
+    result.columns = ['Department', 'Employee', 'Salary']
+    result = result.reset_index(drop = True)
+    return result
