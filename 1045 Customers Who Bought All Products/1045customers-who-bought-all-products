@@ -1,0 +1,7 @@
+import pandas as pd
+
+def find_customers(customer: pd.DataFrame, product: pd.DataFrame) -> pd.DataFrame:
+    total = product['product_key'].nunique()
+    cnt = customer.groupby('customer_id')['product_key'].nunique().reset_index()
+    result = cnt[cnt['product_key']==total][['customer_id']]
+    return result
