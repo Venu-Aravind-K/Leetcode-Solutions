@@ -1,0 +1,8 @@
+import pandas as pd
+
+def tree_node(tree: pd.DataFrame) -> pd.DataFrame:
+    tree['type'] = 'Leaf'
+    tree.loc[tree['p_id'].isna(), 'type'] = 'Root'
+    tree.loc[tree['id'].isin(tree['p_id'].dropna()) & tree['p_id'].notna(),'type'] = 'Inner'
+    tree = tree.drop('p_id', axis = 1)
+    return tree
