@@ -1,0 +1,10 @@
+import pandas as pd
+
+def sales_analysis(product: pd.DataFrame, sales: pd.DataFrame) -> pd.DataFrame:
+    start = '2019-01-01'
+    end = '2019-03-31'
+    sales['sale_date'] = pd.to_datetime(sales['sale_date'])
+    sales = sales.groupby('product_id')['sale_date'].agg(['min','max'])
+    valid_products = sales[(sales['min'] >= start) & (sales['max'] <= end)].index
+    product = product.drop(columns=['unit_price'])
+    return product[product['product_id'].isin(valid_products)]
