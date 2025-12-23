@@ -1,0 +1,9 @@
+import pandas as pd
+
+def swap_salary(salary: pd.DataFrame) -> pd.DataFrame:
+    for i in range(len(salary)):
+        if salary.loc[i, 'sex'] == 'm':
+            salary.loc[i, 'sex'] = 'f'
+        else:
+            salary.loc[i, 'sex'] = 'm'
+    return salary
