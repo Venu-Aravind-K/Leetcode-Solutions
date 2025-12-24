@@ -1,0 +1,10 @@
+import pandas as pd
+
+def price_at_given_date(products: pd.DataFrame) -> pd.DataFrame:
+
+    valid_date = products.where(products['change_date'] <= '2019-08-16')
+    latest = valid_date.loc[valid_date.groupby('product_id')['change_date'].idxmax()]
+    all_products = products[['product_id']].drop_duplicates()
+    all_products = pd.merge(all_products, latest, left_on = 'product_id', right_on = 'product_id', how = 'left')
+    all_products = all_products.fillna(10).rename(columns = {'new_price':'price'})
+    return all_products[['product_id','price']]
