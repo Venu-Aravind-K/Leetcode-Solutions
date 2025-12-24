@@ -1,0 +1,5 @@
+import pandas as pd
+
+def article_views(views: pd.DataFrame) -> pd.DataFrame:
+    valid = views.loc[views['author_id'] == views['viewer_id'],'viewer_id'].drop_duplicates().sort_values(ascending = True).reset_index(drop = True)
+    return valid.to_frame(name = 'id')
