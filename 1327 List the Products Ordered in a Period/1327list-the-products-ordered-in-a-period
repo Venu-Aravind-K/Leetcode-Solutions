@@ -1,0 +1,11 @@
+import pandas as pd
+
+def list_products(products: pd.DataFrame, orders: pd.DataFrame) -> pd.DataFrame:
+    orders['order_date'] = pd.to_datetime(orders['order_date'])
+    feb_orders = orders[(orders['order_date'] >= '2020-02-01') & (orders['order_date'] <= '2020-02-29')]
+
+    grouped = feb_orders.groupby('product_id', as_index = False)['unit'].sum()
+    grouped = grouped[grouped['unit'] >= 100]
+
+    merged = pd.merge(grouped, products, left_on = 'product_id', right_on = 'product_id')
+    return merged[['product_name', 'unit']]
