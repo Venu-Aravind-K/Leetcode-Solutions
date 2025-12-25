@@ -1,0 +1,9 @@
+import pandas as pd
+
+def top_travellers(users: pd.DataFrame, rides: pd.DataFrame) -> pd.DataFrame:
+    sorted_rides = rides.groupby('user_id', as_index = False)['distance'].sum()
+    merged = pd.merge(users, sorted_rides, left_on = 'id', right_on = 'user_id', how = 'left')
+    merged = merged.sort_values(by = ['distance', 'name'], ascending = [False,True])
+    merged = merged.fillna(0)
+    merged = merged.rename(columns= {'distance':'travelled_distance'})
+    return merged[['name', 'travelled_distance']]
