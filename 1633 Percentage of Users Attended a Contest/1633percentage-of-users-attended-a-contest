@@ -1,0 +1,24 @@
+import pandas as pd
+
+def users_percentage(users: pd.DataFrame, register: pd.DataFrame) -> pd.DataFrame:
+    # Total number of users
+    total_users = users['user_id'].nunique()
+
+    # Count registered users per contest
+    contest_counts = (
+        register
+        .groupby('contest_id')['user_id']
+        .nunique()
+        .reset_index(name='registered_users')
+    )
+
+    # Calculate percentage
+    contest_counts['percentage'] = (
+        contest_counts['registered_users'] / total_users * 100
+    ).round(2)
+
+    # Select required columns and sort
+    result = contest_counts[['contest_id', 'percentage']] \
+        .sort_values(by=['percentage', 'contest_id'], ascending=[False, True])
+
+    return result
