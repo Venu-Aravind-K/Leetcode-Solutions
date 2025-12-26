@@ -1,0 +1,22 @@
+import pandas as pd
+
+def find_customers(visits: pd.DataFrame, transactions: pd.DataFrame) -> pd.DataFrame:
+    # Step 1: Left join visits with transactions
+    merged = visits.merge(
+        transactions,
+        on='visit_id',
+        how='left'
+    )
+
+    # Step 2: Filter visits without transactions
+    no_transaction = merged[merged['transaction_id'].isna()]
+
+    # Step 3: Count visits per customer
+    result = (
+        no_transaction
+        .groupby('customer_id')
+        .size()
+        .reset_index(name='count_no_trans')
+    )
+
+    return result
