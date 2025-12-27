@@ -1,0 +1,42 @@
+import pandas as pd
+
+def trips_and_users(trips: pd.DataFrame, users: pd.DataFrame) -> pd.DataFrame:
+    # Keep only non-banned users
+    valid_users = users[users["banned"] == "No"]
+
+    # Join with clients
+    trips = trips.merge(
+        valid_users[["users_id"]],
+        left_on="client_id",
+        right_on="users_id",
+        how="inner"
+    )
+
+    # Join with drivers
+    trips = trips.merge(
+        valid_users[["users_id"]],
+        left_on="driver_id",
+        right_on="users_id",
+        how="inner"
+    )
+
+    # Filter date range
+    trips = trips[
+        (trips["request_at"] >= "2013-10-01") &
+        (trips["request_at"] <= "2013-10-03")
+    ]
+
+    # Mark cancelled trips
+    trips["cancelled"] = trips["status"] != "completed"
+
+    # Compute cancellation rate
+    result = (
+        trips.groupby("request_at", as_index=False)["cancelled"]
+        .mean()
+        .round(2)
+    )
+
+    # Rename columns to match expected output
+    result.columns = ["Day", "Cancellation Rate"]
+
+    return result
