@@ -1,0 +1,7 @@
+class Solution:
+    def distributeCandies(self, candyType: List[int]) -> int:
+        n = len(candyType) // 2
+        s = set(candyType)
+        if n < len(s):
+            return n
+        return len(s)
